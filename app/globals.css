@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* ============================================================
+   HomeKey Realty — Design tokens
+   Font: Syne · Colors: #FFFFFF #EEF1EE #000001 + sage accent
+   ============================================================ */
+@theme {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-syne), sans-serif;
+
+  --color-ink: #000001;
+  --color-ink-soft: #1c1c1c;
+  --color-cream: #eef1ee;
+  --color-cream-2: #e6eae5;
+  --color-sage: #a7b1a3;
+  --color-sage-dark: #8c9889;
+  --color-sage-light: #b9c2b5;
+  --color-muted: #6c726a;
+
+  --radius-card: 24px;
+  --radius-xl3: 34px;
+
+  --shadow-soft: 0 12px 30px -18px rgba(0, 0, 0, 0.35);
+  --shadow-deep: 0 24px 60px -28px rgba(0, 0, 0, 0.3);
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Offset for the sticky navbar so anchored headings aren't hidden behind it */
+  scroll-padding-top: 6.5rem;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Hide native select arrow for the hero search styling */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* ---- Reusable component classes ---- */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-display font-semibold
+           whitespace-nowrap transition-all duration-300 active:scale-[0.97];
+  }
+  .btn-md {
+    @apply px-7 py-3 text-[0.95rem];
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:bg-ink-soft hover:shadow-[var(--shadow-soft)];
+  }
+  .btn-light {
+    @apply bg-white text-ink hover:bg-cream hover:shadow-[var(--shadow-soft)];
+  }
+  .btn-ghost {
+    @apply border-[1.5px] border-ink text-ink hover:bg-ink hover:text-white;
+  }
+
+  .pill-badge {
+    @apply inline-flex items-center rounded-full border border-black/10 bg-cream
+           px-4 py-1.5 font-display text-[0.82rem] font-semibold;
+  }
+
+  .section-title {
+    @apply font-display font-bold tracking-[-0.02em] leading-[1.02];
+  }
+}
+
+/* ---- Scroll-reveal ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s var(--ease-spring), transform 0.7s var(--ease-spring);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
